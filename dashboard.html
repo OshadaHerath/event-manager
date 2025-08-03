@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header id="dashboard-header">
+    <h2 id="greeting-text">Greetings!</h2>
+    <div class="profile-container" id="profile-container">
+      <div id="profile-icon" class="profile-icon"></div>
+      <div class="dropdown hidden" id="profile-dropdown">
+        <button id="logout-btn">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="dashboard-content">
+    <div class="dashboard-card" onclick="location.href='upcoming-events.html'">
+      <h3>Upcoming Events</h3>
+    </div>
+    <div class="dashboard-card" onclick="location.href='add-event.html'">
+      <h3>Add New Event</h3>
+    </div>
+  </main>
+
+
+  <section id="summary-section">
+    <label for="summary-range">Show me the summary for:</label>
+    <select id="summary-range">
+      <option value="today" selected>Today</option>
+      <option value="tomorrow">Tomorrow</option>
+      <option value="week">This Week</option>
+    </select>
+    <button id="show-summary-btn" class="summary-btn">Show</button>
+  </section>
+
+  
+  <div id="summary-panel" class="hidden">
+    <div id="summary-content">
+      <button id="close-summary" title="Close">×</button>
+      <h3>Summary</h3>
+      <div id="summary-results"></div>
+
+      
+      <div class="weekly-card-container-wrapper hidden" id="weekly-wrapper">
+        <button class="nav-arrow left" id="prev-day">&lt;</button>
+        <div class="weekly-card-container" id="weekly-cards">
+        
+        </div>
+        <button class="nav-arrow right" id="next-day">&gt;</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

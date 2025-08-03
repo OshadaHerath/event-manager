@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add New Event</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <h2>Add a New Event</h2>
+
+  <form id="event-form">
+    <label for="event-date">Select Date:</label><br>
+    <input type="date" id="event-date" required><br><br>
+
+    <label for="start-time">Start Time:</label><br>
+    <input type="time" id="start-time" required><br><br>
+
+    <label for="end-time">End Time:</label><br>
+    <input type="time" id="end-time" required><br><br>
+
+    <label for="event-title">Event Title:</label><br>
+    <input type="text" id="event-title" placeholder="Meeting with team..." required><br><br>
+
+    <label for="event-note">Note (Optional):</label><br>
+    <textarea id="event-note" rows="3" placeholder="Any extra details..."></textarea><br><br>
+
+    <label>
+      <input type="checkbox" id="set-reminder">
+      Set a reminder
+    </label><br><br>
+
+    <div id="reminder-options" class="hidden">
+      <label for="reminder-mins">Remind me before:</label>
+      <select id="reminder-mins">
+        <option value="5">5 minutes</option>
+        <option value="10">10 minutes</option>
+        <option value="30">30 minutes</option>
+        <option value="60">1 hour</option>
+      </select>
+    </div><br>
+
+    <button type="submit" class="event-submit-btn">Save Event</button>
+
+  </form>
+
+ 
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/add-event.js"></script>
+</body>
+</html>
